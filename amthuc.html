@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ẩm thực Đồng Tháp</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="page-container">
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="container header-inner">
+        <div class="logo"><a href="index.html"><img src="images/Logo_tỉnh_Đồng_Tháp.svg" alt="Đồng Tháp"
+              style="height:38px"></a></div>
+        <nav class="nav" id="mainNav">
+          <a href="index.html">Trang chủ</a>
+          <a href="dulich.html">Du lịch</a>
+          <a href="amthuc.html" class="active">Ẩm thực</a>
+          <a href="cn_vh.html">Con người & Văn hóa</a>
+          <a href="history.html">Lịch sử</a>
+        </nav>
+        <div class="menu-btn menu-toggle" aria-hidden="true">☰</div>
+      </div>
+    </header>
+    <main class="content">
+
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Ẩm thực & Đặc sản</h2>
+
+          <div class="grid reveal">
+            <div class="card">
+              <!--Lẩu mắm-->
+              <img src="images/Lau_mam_1.jpg" alt="Lẩu mắm">
+              <div class="card-body">
+                <h3>Lẩu mắm</h3>
+                <p>Hương vị đặc trưng miền Tây, thơm nồng và đậm đà, hoà nguyện.</p>
+                <button class="btn btn-primary" onclick="location.href='lau_mam.html'">
+                  Xem chi tiết
+                </button>
+              </div>
+            </div>
+
+            <!--Hủ tiếu-->
+            <div class="card">
+              <img src="images/Hu_tieu_3.jpg" alt="Hủ tiếu">
+              <div class="card-body">
+                <h3>Hủ tiếu Sa Đéc</h3>
+                <p>Sợi mềm, dẻo, nước dùng thanh, đặc trưng của món hủ tiếu Sa Đéc.</p>
+
+                <button class="btn btn-primary" onclick="location.href='hu_tieu.html'">
+                  Xem chi tiết
+                </button>
+
+              </div>
+            </div>
+
+
+            <!--Cá linh bông-->
+            <div class="card">
+              <img src="images/Ca_linh_1.jpg" alt="Cá linh">
+              <div class="card-body">
+                <h3>Cá linh bông điên điển</h3>
+                <p>Món đặc trưng mùa nước nổi, thường dùng kèm bông điên điển.</p>
+                <button class="btn btn-primary" onclick="location.href='Calinh.html'">
+                  Xem chi tiết
+                </button>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div id="footer-placeholder"></div>
+
+  </div>
+
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("footer-placeholder").innerHTML = data;
+      });
+  </script>
+
+  <div id="lightbox" class="lightbox"><img src="" alt=""></div>
+  <div id="backToTop">↑</div>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

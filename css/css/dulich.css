@@ -1,0 +1,213 @@
+/* === css/dulich.css === */
+
+/* Banner */
+/* KHUNG BANNER */
+.banner {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    /* bạn muốn banner cao bao nhiêu chỉnh tại đây */
+    overflow: hidden;
+    /* ép ảnh không tràn ra ngoài */
+    border-radius: 15px;
+    /* nếu bạn muốn bo góc */
+}
+
+/* ẢNH BÊN TRONG BANNER */
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    /* ép ảnh vừa KHUNG, chấp nhận co giãn */
+    display: block;
+}
+
+
+.banner h1 {
+    font-size: 2.5rem;
+    background: rgba(0, 100, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.banner button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #1b5e20;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.banner button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Section */
+section {
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section h2 {
+    color: #1b5e20;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+section p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Grid cho hệ sinh thái & trải nghiệm */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: transform .3s, box-shadow .3s;
+    display: flex;
+    flex-direction: column;
+
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-body h3 {
+    margin-bottom: 10px;
+    color: #1b5e20;
+}
+
+.card-body p {
+    flex: 1;
+    color: #555;
+    line-height: 1.5;
+}
+
+.card-body a {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background-color: #4caf50;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.card-body a:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Bản đồ */
+.map {
+    width: 100%;
+    height: 400px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+/* Fade-in khi cuộn */
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease-out, transform .8s ease-out;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+
+/* MINI SLIDER TRONG CARD */
+.mini-slider {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    margin-top: 12px;
+    border-radius: 10px;
+}
+
+.mini-track {
+    display: flex;
+    transition: transform .4s ease;
+}
+
+.mini-track img {
+
+    width: 100%;
+    height: 150px;
+    /* hoặc chiều cao bạn muốn */
+    object-fit: fill;
+    border-radius: 10px;
+
+
+}
+
+.mini-slide {
+    width: 100%;
+    flex-shrink: 0;
+}
+
+
+/* nút */
+.mini-prev,
+.mini-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    border: none;
+    color: white;
+    padding: 6px 10px;
+    font-size: 18px;
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 10;
+    transition: .2s;
+}
+
+.mini-prev:hover,
+.mini-next:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.mini-prev {
+    left: 6px;
+}
+
+.mini-next {
+    right: 6px;
+}

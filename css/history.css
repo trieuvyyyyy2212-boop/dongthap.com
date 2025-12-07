@@ -1,0 +1,226 @@
+/* SECTION LAYOUT */
+.history-section {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 40px;
+    padding-left: 90px;
+    font-family: Arial, sans-serif;
+}
+
+
+/* TIMELINE TRÁI */
+.timeline {
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 20px;
+}
+
+.timeline li {
+    list-style: none;
+    position: relative;
+    padding: 10px 0;
+    cursor: pointer;
+    transition: 0.3s;
+    opacity: 0.4;
+    font-weight: 600;
+}
+
+.timeline li::before {
+    content: "•";
+    position: absolute;
+    left: -20px;
+    color: #1f4e44;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.timeline li.active {
+    opacity: 1;
+    font-weight: 700;
+    border-bottom: 2px solid #1f4e44;
+}
+
+.timeline li .desc {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+    opacity: 0.7;
+}
+
+
+/* CARD LẬT BÊN PHẢI */
+.history-cards {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.history-card {
+    width: 900px;
+    height: 650px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: 0.6s;
+
+    margin: 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.history-card:first-child {
+    display: block;
+}
+
+.history-card.flip {
+    transform: rotateY(180deg);
+}
+
+
+/* MẶT TRƯỚC */
+.history-card .front,
+.history-card .back {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    backface-visibility: hidden;
+}
+
+.history-card .front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.flip-btn {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 14px;
+    border: none;
+    background: rgba(143, 199, 74, 0.9);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+
+/* MẶT SAU – FIX CHỮ ĐỌC RÕ */
+.history-card .back {
+    transform: rotateY(180deg);
+    background: #ffffff;
+    padding: 25px;
+    text-align: left;
+    font-size: 16px;
+    overflow-y: auto;
+    border-radius: 12px;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Thanh cuộn đẹp */
+.history-card .back::-webkit-scrollbar {
+    width: 6px;
+}
+
+.history-card .back::-webkit-scrollbar-thumb {
+    background: #bdbdbd;
+    border-radius: 10px;
+}
+
+
+/* BUTTON QUAY LẠI */
+.history-card .back .flip-back-btn {
+    margin-top: 20px;
+    padding: 8px 14px;
+    background: rgba(143, 199, 74, 0.9);
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+/* NỘI DUNG BÊN TRONG MẶT SAU */
+.card-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #155c3b;
+    margin-bottom: 8px;
+    text-align: center;
+    border-bottom: 2px solid #d6ecd0;
+    padding-bottom: 6px;
+}
+
+.card-date {
+    text-align: center;
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+}
+
+.card-desc {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.card-desc span {
+    color: #2c7aa1;
+    font-weight: 600;
+}
+
+
+/* KHUNG NỘI DUNG ĐẸP */
+.content-box {
+    background: #ffffff;
+    border: 2px solid #e6e6e6;
+    padding: 25px;
+    border-radius: 12px;
+    max-width: 90%;
+    margin: 0 auto;
+    line-height: 1.6;
+    font-size: 17px;
+    color: #333;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.content-box h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #145a32;
+    font-size: 22px;
+    font-weight: 700;
+    border-bottom: 2px solid #cde8c3;
+    padding-bottom: 8px;
+}
+
+.content-box ul {
+    margin-left: 20px;
+    margin-top: 10px;
+}
+
+.timeline-item.inactive {
+    opacity: 0.4;
+
+    transform: scale(0.96);
+
+    transition: 0.3s ease;
+}
+
+.timeline-item.active {
+    opacity: 1;
+    transform: scale(1);
+}

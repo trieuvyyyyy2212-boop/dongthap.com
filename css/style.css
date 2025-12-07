@@ -1,0 +1,518 @@
+:root {
+  --green-dark: #1F4E44;
+  --green: #2F5D50;
+  --accent: #8FC74A;
+  --bg: #F8FBF8;
+  --text: #0f1720;
+  --muted: #546868;
+  --white: #ffffff;
+}
+
+/* RESET + BASE */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  padding-top: 64px;
+}
+
+a {
+  color: inherit
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto
+}
+
+/* HEADER */
+.header {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 1200;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px rgba(15, 23, 32, 0.06)
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0
+}
+
+.logo {
+  font-weight: 800;
+  color: var(--green-dark);
+  font-size: 22px
+}
+
+.nav {
+  display: flex;
+  gap: 22px;
+  align-items: center
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: all .22s;
+  font-weight: 600
+}
+
+.nav a:hover,
+.nav a.active {
+  background: linear-gradient(90deg, #5BAA8F, #ade988);
+  color: var(--white);
+  transform: scale(0.96);
+}
+
+.menu-btn {
+  display: none;
+  font-size: 22px;
+  cursor: pointer
+}
+
+/* mobile */
+@media (max-width:880px) {
+  .nav {
+    display: none;
+    position: fixed;
+    right: 18px;
+    top: 64px;
+    padding: 18px;
+    background: linear-gradient(180deg, var(--green), var(--accent));
+    border-radius: 10px;
+    flex-direction: column;
+    width: 220px
+  }
+
+  .menu-btn {
+    display: block
+  }
+
+  .nav.open {
+    display: flex
+  }
+}
+
+/* HERO */
+#loading {
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000
+}
+
+.loader {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 8px solid var(--green);
+  border-top-color: transparent;
+  animation: spin 1s linear infinite
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg)
+  }
+}
+
+.hero {
+  height: 70vh;
+  position: relative;
+  overflow: hidden;
+  margin-top: 64px
+}
+
+.hero .hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  transition: transform 10s ease
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(31, 78, 68, 0.25), rgba(31, 78, 68, 0.35))
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  text-align: left;
+  padding: 48px 24px;
+  color: var(--white);
+  max-width: 900px;
+  margin-left: 6%
+}
+
+.hero h1 {
+  font-size: 48px;
+  line-height: 1.05;
+  margin-bottom: 8px;
+  font-weight: 800;
+  text-shadow: 0 6px 22px rgba(0, 0, 0, 0.35)
+}
+
+.slogan {
+  font-size: 18px;
+  margin-bottom: 18px;
+  opacity: 0.95
+}
+
+.cta-group {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 8px
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s
+}
+
+
+.btn-primary {
+  background: linear-gradient(90deg, #5BAA8F, #ade988);
+  color: var(--white);
+  box-shadow: 0 10px 30px rgba(47, 93, 80, 0.14)
+}
+
+
+.btn-ghost {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+  color: var(--white)
+}
+
+/* SECTIONS */
+.section {
+  padding: 64px 0
+}
+
+.section-title {
+  text-align: left;
+  color: var(--green-dark);
+  font-size: 28px;
+  margin-bottom: 14px
+}
+
+.section-title.center {
+  text-align: center
+}
+
+/* GRID & CARDS */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px
+}
+
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(15, 23, 32, 0.06);
+  transition: transform .28s, box-shadow .28s;
+  border: 1px solid rgba(31, 78, 68, 0.04)
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 50px rgba(15, 23, 32, 0.12)
+}
+
+.card img {
+  height: 180px;
+  object-fit: cover;
+  display: block
+}
+
+.card-body {
+  padding: 14px
+}
+
+.card-body h3 {
+  color: var(--green-dark);
+  margin-bottom: 8px
+}
+
+.card-body p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5
+}
+
+/* DETAIL alternating */
+.detail-row {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  margin: 30px 0
+}
+
+.detail-row:nth-child(even) {
+  flex-direction: row-reverse
+}
+
+.detail-img {
+  flex: 1
+}
+
+.detail-content {
+  flex: 1;
+  background: var(--white);
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.04)
+}
+
+/* SLIDER */
+.slider {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: auto;
+  overflow: hidden;
+}
+
+.slider-track-wrapper {
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.45s ease;
+}
+
+.slide {
+  min-width: 100%;
+  height: 400px;
+  /* chiều cao slide */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+
+
+}
+
+.slider-prev,
+.slider-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+
+.slider-prev {
+  left: 10px;
+}
+
+.slider-next {
+  right: 10px;
+}
+
+.slide-content {
+  margin-top: 10px;
+  /* 5px trên, 10px dưới, 20px trái/phải */
+  text-align: left;
+  padding-left: 110px;
+  padding-bottom: 30px;
+
+}
+
+/* LIGHTBOX + MODAL */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s
+}
+
+.lightbox.show {
+  opacity: 1;
+  pointer-events: auto
+}
+
+.lightbox img {
+  max-width: 92%;
+  max-height: 92%;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6)
+}
+
+
+
+
+/* BACK TO TOP */
+#backToTop {
+  position: fixed;
+  right: 22px;
+  bottom: 26px;
+  background: var(--green);
+  color: #fff;
+  padding: 12px;
+  border-radius: 50%;
+  display: none;
+  z-index: 1500;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16)
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: all .75s cubic-bezier(.2, .8, .2, 1)
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none
+}
+
+/* RESPONSIVE */
+@media (max-width:900px) {
+  .hero h1 {
+    font-size: 34px
+  }
+
+  .detail-row {
+    flex-direction: column
+  }
+
+  .hero-inner {
+    margin-left: 0;
+    text-align: center
+  }
+
+  .cta-group {
+    justify-content: center
+  }
+}
+
+/* 1. Ảnh trang chi tiết */
+.detail-img img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+/* 2. Ảnh trong card trang amthuc.html */
+.card img {
+  width: 100%;
+  height: 180px;
+
+  object-fit: cover;
+  display: block;
+  border-bottom: 1px solid #eee;
+}
+
+
+
+/* Footer chung */
+.site-footer {
+  background-color: #0b3d91;
+  /* màu nền footer */
+  color: #fff;
+  padding: 12px 0;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* Liên kết nhanh nằm ngang và có gạch dưới */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  /* canh giữa */
+  gap: 20px;
+  /* khoảng cách giữa link */
+  flex-wrap: wrap;
+  /* responsive: xuống dòng khi màn hình nhỏ */
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #fff;
+  text-decoration: underline;
+  /* gạch dưới */
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #bcd4ef;
+}
+
+/* Dòng cuối footer */
+.footer-bottom {
+  color: #bcd4ef;
+}
+
+/* Container chính chiếm toàn bộ chiều cao viewport */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* toàn bộ chiều cao màn hình */
+}
+
+/* Nội dung chính */
+.content {
+  flex: 1;
+  /* chiếm phần còn lại, đẩy footer xuống dưới */
+}

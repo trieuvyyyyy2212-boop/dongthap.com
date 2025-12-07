@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đồng Tháp – Đất Sen Hồng</title>
+  <meta name="description" content="Khám phá Đồng Tháp: du lịch, ẩm thực, văn hoá và lịch sử.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <div class="page-container">
+    <div id="loading">
+      <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="container header-inner">
+        <div class="logo"><a href="index.html"><img src="images/Logo_tỉnh_Đồng_Tháp.svg" alt="Đồng Tháp"
+              style="height:38px"></a></div>
+
+        <nav class="nav" id="mainNav">
+          <a href="index.html" class="active">Trang chủ</a>
+          <a href="dulich.html">Du lịch</a>
+          <a href="amthuc.html">Ẩm thực</a>
+          <a href="cn_vh.html">Con người & Văn hóa</a>
+          <a href="history.html">Lịch sử</a>
+          <a href="contact.html">Liên hệ</a>
+        </nav>
+
+        <div class="menu-btn menu-toggle" aria-hidden="true">☰</div>
+      </div>
+    </header>
+    <div class="content">
+
+      <!-- HERO -->
+      <section class="hero">
+        <img class="hero-img" src="images/banner.jpg" alt="Sen Đồng Tháp">
+        <div class="hero-inner container">
+          <h1 class="reveal">Đồng Tháp — Đất Sen Hồng</h1>
+          <p class="slogan reveal">Thiên nhiên thơ mộng — Ẩm thực đậm đà — Con người hiền hòa</p>
+          <div class="cta-group reveal">
+            <a class="btn btn-primary" href="dulich.html">Khám phá Du lịch</a>
+            <a class="btn btn-ghost" href="amthuc.html">Khám phá Ẩm thực</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Điểm nổi bật -->
+      <div class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Điểm nổi bật</h2>
+
+          <div class="grid reveal">
+            <a class="card" href="dulich.html">
+              <img src="images/co_xuong_13.webp" alt="Tram Chim">
+              <div class="card-body">
+                <h3>Danh lam thắng cảnh</h3>
+                <p>“Đồng Tháp nổi bật với sen hồng, Tràm Chim, Gáo Giồng và làng hoa Sa Đéc.”</p>
+              </div>
+            </a>
+
+            <a class="card" href="amthuc.html">
+              <img src="images/Lau_mam_1.jpg" alt="AT">
+              <div class="card-body">
+                <h3>Ẩm thực đặc sản</h3>
+                <p>Những món ăn đậm chất miền tây không thể cưỡng lại được.</p>
+              </div>
+            </a>
+
+
+            <a class="card" href="history.html">
+              <img src="images/1900_1945.jpg" alt="ls">
+              <div class="card-body">
+                <h3>Lịch sử Đồng Tháp</h3>
+                <p>Đồng Tháp gắn bó phong trào cách mạng, kháng chiến, hình thành vùng văn hóa sông nước.</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+
+
+
+        </section>
+
+
+
+        <!-- Vài điều -->
+        <section class="section">
+          <div class="container">
+            <h2 class="section-title reveal">Vài điều về Đồng Tháp</h2>
+            <p class="reveal">Đồng Tháp nằm ở miền Tây Nam Bộ, được biết đến như vùng đất của sen, của sông nước hiền
+              hòa
+              và con người chân chất, mến khách. Thiên nhiên ưu đãi cho Đồng Tháp hệ sinh thái phong phú với rừng tràm,
+              đồng sen, kênh rạch chằng chịt và những cánh đồng bát ngát. Nổi bật nhất là Vườn Quốc gia Tràm Chim, một
+              trong những khu Ramsar quan trọng của thế giới, nơi sinh sống của hàng trăm loài chim quý. Đồng Tháp còn
+              thu
+              hút du khách bởi những điểm đến nổi bật như Làng hoa Sa Đéc, Khu di tích Nguyễn Sinh Sắc, Gáo Giồng hay
+              Xẻo
+              Quít – nơi lưu giữ vẻ đẹp hoang sơ và nét văn hóa miệt vườn đặc trưng. Đến với Đồng Tháp, du khách không
+              chỉ
+              được hòa mình vào không gian xanh mát mà còn thưởng thức những món ăn dân dã đậm vị miền Tây, mang lại cảm
+              giác nhẹ nhàng và bình yên.</p>
+          </div>
+        </section>
+
+        <div id="lightbox" class="lightbox"><img src="" alt="Preview"></div>
+        </main>
+
+        <div id="footer-placeholder"></div>
+
+      </div>
+
+      <script>
+        fetch("footer.html")
+          .then(res => res.text())
+          .then(data => {
+            document.getElementById("footer-placeholder").innerHTML = data;
+          });
+      </script>
+
+      <div id="backToTop">↑</div>
+      <script src="js/script.js"></script>
+</body>
+
+</html>

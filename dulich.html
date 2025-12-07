@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Du lịch Đồng Tháp</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="page-container">
+
+    <!-- HEADER -->
+    <header class="header" role="banner">
+      <div class="container header-inner">
+        <div class="logo"><a href="index.html"><img src="images/Logo_tỉnh_Đồng_Tháp.svg" alt="Đồng Tháp"
+              style="height:38px"></a></div>
+
+
+        <nav class="nav" id="mainNav">
+          <a href="index.html">Trang chủ</a>
+          <a href="dulich.html" class="active">Du lịch</a>
+          <a href="amthuc.html">Ẩm thực</a>
+          <a href="cn_vh.html">Con người & Văn hóa</a>
+          <a href="history.html">Lịch sử</a>
+        </nav>
+
+        <div class="menu-btn menu-toggle" aria-hidden="true">☰</div>
+      </div>
+    </header>
+
+
+    <main class="content">
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title reveal">Danh lam thắng cảnh Đồng Tháp</h2>
+
+          <div class="grid reveal">
+            <!-- CARD 1 -->
+            <div class="card">
+              <img src="images/chim_4.jpg" alt="Vườn quốc gia Tràm Chim">
+              <div class="card-body">
+                <h3>Vườn quốc gia Tràm Chim</h3>
+                <p>Được công nhận là khu Ramsar (khu bảo tồn ngập nước) thứ 2.000 của thế giới và thứ 4 của Việt Nam.
+                </p>
+
+                <div style="margin-top:12px">
+                  <a class="btn btn-primary" href="Vuon_quoc_gia.html">Xem chi tiết</a>
+                  <a class="btn btn-ghost" href="https://maps.google.com/?q=Vườn+quốc+gia+Tràm+Chim" target="_blank"
+                    style="margin-left:8px">Vị trí</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Làng hoa Sa Đéc -->
+            <div class="card">
+              <img src="images/banner_LHSD.jpg" alt="Làng hoa Sa Đéc">
+              <div class="card-body">
+                <h3>Làng hoa Sa Đéc</h3>
+                <p>Thiên đường hoa kiểng rực rỡ quanh năm, địa điểm check in không thể thiếu.</p>
+
+                <div style="margin-top:12px">
+                  <a class="btn btn-primary" href="lang_hoa_SD.html">Xem chi tiết</a>
+                  <a class="btn btn-ghost" href="https://maps.google.com/?q=Làng+hoa+Sa+Đéc" target="_blank"
+                    style="margin-left:8px">Vị trí</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Khu du lịch Xẻo Quýt -->
+            <div class="card"><img src="images/banner_KDTXQ_1.jpg" alt="Khu du lịch Xẻo Quýt">
+              <div class="card-body">
+                <h3>Khu di tích Xẻo Quýt</h3>
+                <p>Nổi tiếng với rừng tràm, xuồng ba lá gắn liền với lịch sử Đồng Tháp với nhiều địa đạo, hầm trú ẩn.
+                </p>
+
+                <div style="margin-top:12px">
+                  <a class="btn btn-primary" href="xeo_quyt.html">Xem chi tiết</a>
+                  <a class="btn btn-ghost" href="https://maps.google.com/?q=Xẻo+Quýt" target="_blank"
+                    style="margin-left:8px">Vị trí</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lăng cụ Phó Bảng -->
+            <div class="card"><img src="images/banner_KDTXQ_1.jpg" alt="Khu du lịch Xẻo Quýt">
+              <div class="card-body">
+                <h3>Lăng cụ Phó Bảng</h3>
+                <p>Lăng Cụ Phó Bảng Nguyễn Sinh Sắc trang nghiêm, hài hòa giữa truyền thống và hiện đại,
+                </p>
+                <div style="margin-top:12px">
+                  <a class="btn btn-primary" href="lang_cu.html">Xem chi tiết</a>
+                  <a class="btn btn-ghost" href="https://maps.google.com/?q=Xẻo+Quýt" target="_blank"
+                    style="margin-left:8px">Vị trí</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+
+    <div id="footer-placeholder"></div>
+
+  </div>
+
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("footer-placeholder").innerHTML = data;
+      });
+  </script>
+
+  <script src="js/script.js"></script>
+
+
+
+</body>
+
+</html>

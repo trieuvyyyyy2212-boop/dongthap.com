@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Con Người & Văn Hóa Đồng Tháp - Demo Slider</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Inter, "Be Vietnam Pro", Arial, sans-serif;
+            background: #f6fbf6;
+            color: #0f1720;
+            padding: 30px 12px;
+            padding-top: 80px;
+        }
+
+        /*  KHUNG  */
+        .culture-section {
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 16px;
+        }
+
+        .culture-item {
+            margin-bottom: 44px;
+        }
+
+        .culture-item h2 {
+            color: #1F4E44;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .culture-item p {
+            color: #466462;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        /*  SLIDER */
+        .culture-section .slider {
+            position: relative;
+            width: 100%;
+            max-width: 720px;
+            height: 400px;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #ddd;
+        }
+
+        /* track */
+        .culture-section .slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.45s ease;
+            will-change: transform;
+        }
+
+        .culture-section .slide {
+            min-width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .culture-section .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            display: block;
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        /* prev/next  */
+        .culture-section .btn-prev,
+        .culture-section .btn-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.9);
+            border: 0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+
+        .culture-section .btn-prev {
+            left: 8px;
+        }
+
+        .culture-section .btn-next {
+            right: 8px;
+        }
+
+        /* DOTS */
+        .culture-section .dots {
+            margin-top: 10px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .culture-section .dots button {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 0;
+            background: #cfcfcf;
+            cursor: pointer;
+            box-shadow: none;
+        }
+
+        .culture-section .dots button.active {
+            background: #2F5D50;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width:520px) {
+            .culture-section .slider {
+                max-width: 100%;
+                height: 200px;
+            }
+        }
+
+
+        .culture-section .slider.fade .slider-track {
+            display: block;
+            position: relative;
+            height: 100%;
+        }
+
+        .culture-section .slider.fade .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.45s ease;
+        }
+
+        .culture-section .slider.fade .slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <header class="header" role="banner">
+            <div class="container header-inner">
+                <div class="logo"><a href="index.html"><img src="images/Logo_tỉnh_Đồng_Tháp.svg" alt="Đồng Tháp"
+                            style="height:38px"></a></div>
+
+                <nav class="nav" id="mainNav">
+                    <a href="index.html">Trang chủ</a>
+                    <a href="dulich.html">Du lịch</a>
+                    <a href="amthuc.html">Ẩm thực</a>
+                    <a href="cn_vh.html" class="active">Con người & Văn hóa</a>
+                    <a href="history.html">Lịch sử</a>
+
+                </nav>
+
+                <div class="menu-btn menu-toggle" aria-hidden="true">☰</div>
+            </div>
+        </header>
+
+        <section class="culture-section">
+            <!-- con người -->
+            <div class="culture-item">
+                <h2>Người con Đất Sen Hồng</h2>
+                <p>
+                    Con người miền Đất Sen Hồng luôn mang vẻ đẹp chân chất, hiền hòa và nồng hậu. Từ nếp sống mộc mạc
+                    đến sự tử tế trong từng lời nói, họ tạo cảm giác gần gũi và ấm áp. Dù cuộc sống giản dị, người Đồng
+                    Tháp luôn tràn đầy lạc quan, yêu thương và sẵn sàng giúp đỡ nhau.
+                </p>
+
+                <div class="slider fade" data-mode="fade">
+                    <div class="slider-track">
+                        <div class="slide  active"><img src="images/con_nguoi_4.jpg" alt="c"></div>
+                        <div class="slide"><img src="images/con_nguoi_1.jpg" alt="a"></div>
+                        <div class="slide"><img src="images/con_nguoi_2.jpeg" alt="b"></div>
+                        <div class="slide"><img src="images/con_nguoi_3.jpg" alt="c"></div>
+                    </div>
+
+                    <button class="btn-prev" aria-label="Prev">&larr;</button>
+                    <button class="btn-next" aria-label="Next">&rarr;</button>
+
+                    <div class="dots"></div>
+                </div>
+            </div>
+
+            <!-- Văn Hóa Sông Nước -->
+            <div class="culture-item">
+                <h2>Văn Hóa Sông Nước</h2>
+                <p> Người dân Đồng Tháp gắn bó mật thiết với sông ngòi, kênh rạch và giao thông bằng ghe, xuồng. Chợ nổi
+                    nhộn nhịp, sinh hoạt trên sông đa dạng, từ đánh bắt, buôn bán đến các hoạt động văn hóa, lễ hội
+                    truyền thống. Lối sống hòa hợp với thiên nhiên, giàu tình làng nghĩa xóm..</p>
+
+                <div class="slider fade" data-mode="fade">
+                    <div class="slider-track">
+                        <div class="slide active"><img src="images/van_hoa_nuoc_1.jpg" alt="a"></div>
+
+                        <div class="slide"><img src="images/van_hoa_nuoc_3.png" alt="c"></div>
+                        <div class="slide"><img src="images/van_hoa_nuoc_4.jpg " alt="c"></div>
+                    </div>
+
+                    <button class="btn-prev" aria-label="Prev">&larr;</button>
+                    <button class="btn-next" aria-label="Next">&rarr;</button>
+
+                    <div class="dots"></div>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="culture-item">
+                <h2>Các lễ hội truyền thống</h2>
+                <p>
+                    Đồng Tháp nổi bật với các lễ hội truyền thống phong phú và đậm đà bản sắc địa phương. Có Lễ hội Sen
+                    Đồng Tháp, Giỗ Thiên Hộ Dương – Đốc Binh Kiều, Lễ hội Đua Ghe, Lễ hội Xuân Sa Đéc… Mỗi lễ hội vừa
+                    mang giá trị văn hóa, vừa tạo không khí đoàn kết, vui tươi, gắn kết cộng đồng và du khách.
+                </p>
+
+                <div class="slider fade" data-mode="fade">
+                    <div class="slider-track">
+                        <div class="slide active"><img src="images/le_hoi_3.jpg" alt="a"></div>
+                        <div class="slide"><img src="images/le_hoi_1.jpg" alt="b"></div>
+                        <div class="slide"><img src="images/le_hoi_2.jpg" alt="c"></div>
+                        <div class="slide"><img src="images/le_hoi_4.jpg" alt="c"></div>
+                    </div>
+
+                    <button class="btn-prev" aria-label="Prev">&larr;</button>
+                    <button class="btn-next" aria-label="Next">&rarr;</button>
+
+                    <div class="dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <script>
+
+            (function () {
+                const sliders = document.querySelectorAll('.culture-section .slider');
+
+                sliders.forEach((slider) => {
+                    const track = slider.querySelector('.slider-track');
+                    const slides = Array.from(slider.querySelectorAll('.slide'));
+                    const btnPrev = slider.querySelector('.btn-prev');
+                    const btnNext = slider.querySelector('.btn-next');
+                    const dotsWrap = slider.querySelector('.dots');
+                    const isFade = slider.classList.contains('fade') || slider.dataset.mode === 'fade';
+
+
+                    slides.forEach((_, i) => {
+                        const b = document.createElement('button');
+                        if (i === 0) b.classList.add('active');
+                        b.addEventListener('click', () => goTo(i));
+                        dotsWrap.appendChild(b);
+                    });
+                    const dots = Array.from(dotsWrap.children);
+
+                    let index = 0;
+
+                    if (isFade) {
+                        slides.forEach((s, i) => s.classList.toggle('active', i === index));
+                    } else {
+
+                        track.style.transform = `translateX(-${index * 100}%)`;
+                    }
+
+                    function updateDots() {
+                        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+                    }
+
+                    function goTo(i) {
+                        index = (i + slides.length) % slides.length;
+                        if (isFade) {
+                            slides.forEach((s, ii) => s.classList.toggle('active', ii === index));
+                        } else {
+                            track.style.transform = `translateX(-${index * 100}%)`;
+                        }
+                        updateDots();
+                    }
+
+
+                    btnNext.addEventListener('click', () => goTo(index + 1));
+                    btnPrev.addEventListener('click', () => goTo(index - 1));
+
+
+                });
+            })();
+        </script>
+
+        <div id="footer-placeholder"></div>
+
+    </div>
+
+    <script>
+        fetch("footer.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("footer-placeholder").innerHTML = data;
+            });
+    </script>
+</body>
+
+</html>

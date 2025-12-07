@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Đồng Tháp – Đất Sen Hồng</title>
+  <meta name="description" content="Khám phá Đồng Tháp: du lịch, ẩm thực, văn hoá và lịch sử.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="js/contact.css">
+</head>
+
+<body>
+  <div class="page-container">
+
+    <!-- Loading -->
+    <div id="loading">
+      <div class="loader"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="container header-inner">
+        <div class="logo"><a href="index.html"><img src="images/Logo_tỉnh_Đồng_Tháp.svg" alt="Đồng Tháp"
+              style="height:38px"></a></div>
+
+        <nav class="nav" id="mainNav">
+          <a href="index.html">Trang chủ</a>
+          <a href="dulich.html">Du lịch</a>
+          <a href="amthuc.html">Ẩm thực</a>
+          <a href="cn_vh.html">Con người & Văn hóa</a>
+          <a href="history.html">Lịch sử</a>
+          <a href="contact.html" class="active">Liên hệ</a>
+        </nav>
+
+        <div class="menu-btn menu-toggle" aria-hidden="true">☰</div>
+      </div>
+    </header>
+    <main class="content">
+
+      <div class="contact-page">
+
+        <form class="contact-container fade-item" action="https://formsubmit.co/trieuvyyyyy2212@gmail.com"
+          method="POST">
+
+          <h1>Liên hệ với chúng tôi</h1>
+          <p class="contact-text">
+            Nếu bạn có câu hỏi hoặc thắc mắc,hãy gửi thông tin bên dưới.
+            Chúng tôi sẽ phản hồi trong thời gian sớm nhất.
+          </p>
+
+          <input type="hidden" name="_captcha" value="false">
+
+          <input type="hidden" name="_next" value="thankyou.html">
+
+          <div class="contact-form">
+
+            <label>Họ và Tên:</label>
+            <input type="text" name="name" required placeholder="Nhập tên của bạn">
+
+            <label>Email:</label>
+            <input type="email" name="email" required placeholder="Nhập email">
+
+            <label>Nội dung:</label>
+            <textarea name="message" rows="5" required placeholder="Bạn muốn hỏi điều gì?"></textarea>
+
+            <button type="submit" class="btn">Gửi thông tin</button>
+          </div>
+        </form>
+
+
+        <p id="formStatus" class="form-status"></p>
+        </section>
+
+      </div>
+
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+  </div>
+
+  <script>
+    fetch("footer.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("footer-placeholder").innerHTML = data;
+      });
+  </script>
+
+  <div id="backToTop">↑</div>
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>

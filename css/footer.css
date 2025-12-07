@@ -1,0 +1,40 @@
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+
+.content {
+    flex: 1;
+}
+
+
+.site-footer {
+    background-color: #2b5192;
+    color: #fff;
+    padding: 12px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-links a:hover {
+    color: #bcd4ef;
+}
+
+.footer-bottom {
+    color: #bcd4ef;
+}
